@@ -1,0 +1,11 @@
+.env
+pawcare-clinic/.env
+.superpowers/
+backend/build/
+backend/.gradle/
+frontend/node_modules/
+frontend/dist/
+pawcare-clinic/backend/build/
+pawcare-clinic/backend/.gradle/
+pawcare-clinic/frontend/node_modules/
+pawcare-clinic/frontend/dist/

@@ -43,12 +43,38 @@ public class StayService {
   }
 
   public List<Stay> listStays(String statusFilter) {
+    return listStays(statusFilter, null);
+  }
+
+  public List<Stay> listStays(String statusFilter, String petNameFilter) {
     List<Stay> stays = stayRepository.findAllByOrderByIdAsc();
     if (statusFilter != null && !statusFilter.isEmpty()) {
-      StayStatus targetStatus = StayStatus.valueOf(statusFilter);
+      StayStatus targetStatus;
+      try {
+        targetStatus = StayStatus.valueOf(statusFilter.trim().toUpperCase());
+      } catch (IllegalArgumentException ex) {
+        throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid stay status");
+      }
       stays = stays.stream().filter(stay -> stay.getStatus() == targetStatus).toList();
     }
+    if (petNameFilter != null && !petNameFilter.trim().isEmpty()) {
+      String normalizedName = petNameFilter.trim().toLowerCase();
+      stays = stays.stream()
+          .filter(stay -> stay.getPetName().toLowerCase().contains(normalizedName))
+          .toList();
+    }
     return stays;
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public Stay cancelStay(Long stayId) {
+    Stay stay = stayRepository.findById(stayId)
+        .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Stay not found"));
+    if (stay.getStatus() != StayStatus.BOOKED) {
+      throw new ApiException(HttpStatus.CONFLICT, "Only BOOKED stays can be cancelled");
+    }
+    stay.setStatus(StayStatus.CANCELLED);
+    return stayRepository.save(stay);
   }
 
   public Stay createStay(CreateStayRequest request) {

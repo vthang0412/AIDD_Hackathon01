@@ -10,8 +10,11 @@ export async function fetchHealth() {
   return parseResponse(await fetch("/api/health"));
 }
 
-export async function fetchStays({ status = "" } = {}) {
-  const query = status ? `?status=${encodeURIComponent(status)}` : "";
+export async function fetchStays({ status = "", petName = "" } = {}) {
+  const params = new URLSearchParams();
+  if (status) params.set("status", status);
+  if (petName) params.set("petName", petName);
+  const query = params.toString() ? `?${params.toString()}` : "";
   return parseResponse(await fetch(`/api/stays${query}`));
 }
 
@@ -22,5 +25,11 @@ export async function createStay(payload) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     })
+  );
+}
+
+export async function cancelStay(stayId) {
+  return parseResponse(
+    await fetch(`/api/stays/${stayId}/cancel`, { method: "PUT" })
   );
 }
