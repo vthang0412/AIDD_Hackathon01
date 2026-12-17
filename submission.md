@@ -121,17 +121,19 @@ Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `g
 
 ```text
 git log --oneline:
+4465fa3 Add rescheduling completion reporting and evidence
 997a708 Add stay filtering and cancellation
 6ab014b Add PawCare project design and implementation plan
 260880e Initial starter kit
 
 git diff --stat 260880e HEAD:
-docs/superpowers/...; pawcare-clinic/backend; pawcare-clinic/frontend
-Không phát sinh thay đổi ngoài phạm vi ứng dụng PawCare và tài liệu AI.
+Toàn bộ thay đổi nằm trong docs/superpowers/, pawcare-clinic/backend/,
+pawcare-clinic/frontend/ và submission.md; không sửa sample-agent.diff.
 
 npm run build (frontend):
 vite v5.4.21; 32 modules transformed; built successfully in 862ms.
 
 git status:
-Còn commit các thay đổi reschedule/completion/report trước khi bàn giao.
+git status sạch sau commit, không có .env, backend/build/, backend/.gradle/,
+frontend/node_modules/ trong Git.
 ```
