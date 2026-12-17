@@ -33,3 +33,32 @@ export async function cancelStay(stayId) {
     await fetch(`/api/stays/${stayId}/cancel`, { method: "PUT" })
   );
 }
+
+export async function rescheduleStay(stayId, newDate) {
+  return parseResponse(
+    await fetch(`/api/stays/${stayId}/reschedule`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ newDate }),
+    })
+  );
+}
+
+export async function fetchRescheduleHistory(stayId) {
+  return parseResponse(await fetch(`/api/stays/${stayId}/history`));
+}
+
+export async function completeStay(stayId, loyaltyCode) {
+  return parseResponse(
+    await fetch(`/api/stays/${stayId}/complete`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(loyaltyCode ? { loyaltyCode } : {}),
+    })
+  );
+}
+
+export async function fetchDailyReport(date) {
+  const params = date ? `?date=${encodeURIComponent(date)}` : "";
+  return parseResponse(await fetch(`/api/reports/daily${params}`));
+}
