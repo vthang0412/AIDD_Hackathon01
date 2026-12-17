@@ -3,7 +3,7 @@
 - **Mã đề:** 01
 - **Họ và tên:** 
 - **Lớp:** 
-- **Link repository GitHub:**
+- **Link repository GitHub:** https://github.com/vthang0412/AIDD_Hackathon01
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 17, Node.js v24.18.0
 
