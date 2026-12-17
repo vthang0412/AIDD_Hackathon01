@@ -58,59 +58,59 @@ export default function App() {
     } catch (err) {
       setBanner({ type: "err", text: err.message });
     }
+  }
 
-    async function handleCancel(stayId) {
-      try {
-        const data = await cancelStay(stayId);
-        setBanner({ type: "ok", text: `Đã huỷ đơn #${data.stay.id}` });
-        await refreshList();
-      } catch (err) {
-        setBanner({ type: "err", text: err.message });
-      }
+  async function handleCancel(stayId) {
+    try {
+      const data = await cancelStay(stayId);
+      setBanner({ type: "ok", text: `Đã huỷ đơn #${data.stay.id}` });
+      await refreshList();
+    } catch (err) {
+      setBanner({ type: "err", text: err.message });
+    }
+  }
 
-      async function handleReschedule(stayId) {
-        try {
-          const data = await rescheduleStay(stayId, newDates[stayId]);
-          setBanner({
-            type: "ok",
-            text: `Đã đổi ngày đơn #${stayId}, phí đổi ${data.fee.toLocaleString("vi-VN")} VND`,
-          });
-          setHistory((current) => ({ ...current, [stayId]: data.history }));
-          await refreshList();
-        } catch (err) {
-          setBanner({ type: "err", text: err.message });
-        }
-      }
+  async function handleReschedule(stayId) {
+    try {
+      const data = await rescheduleStay(stayId, newDates[stayId]);
+      setBanner({
+        type: "ok",
+        text: `Đã đổi ngày đơn #${stayId}, phí đổi ${data.fee.toLocaleString("vi-VN")} VND`,
+      });
+      setHistory((current) => ({ ...current, [stayId]: data.history }));
+      await refreshList();
+    } catch (err) {
+      setBanner({ type: "err", text: err.message });
+    }
+  }
 
-      async function handleComplete(stayId) {
-        try {
-          const data = await completeStay(stayId, loyaltyCodes[stayId]);
-          setBanner({ type: "ok", text: `Đã hoàn tất đơn #${data.stay.id}` });
-          await refreshList();
-        } catch (err) {
-          setBanner({ type: "err", text: err.message });
-        }
-      }
+  async function handleComplete(stayId) {
+    try {
+      const data = await completeStay(stayId, loyaltyCodes[stayId]);
+      setBanner({ type: "ok", text: `Đã hoàn tất đơn #${data.stay.id}` });
+      await refreshList();
+    } catch (err) {
+      setBanner({ type: "err", text: err.message });
+    }
+  }
 
-      async function handleHistory(stayId) {
-        try {
-          const data = await fetchRescheduleHistory(stayId);
-          setHistory((current) => ({ ...current, [stayId]: data.history }));
-        } catch (err) {
-          setBanner({ type: "err", text: err.message });
-        }
-      }
+  async function handleHistory(stayId) {
+    try {
+      const data = await fetchRescheduleHistory(stayId);
+      setHistory((current) => ({ ...current, [stayId]: data.history }));
+    } catch (err) {
+      setBanner({ type: "err", text: err.message });
+    }
+  }
 
-      async function handleReport(event) {
-        event.preventDefault();
-        try {
-          setReport(await fetchDailyReport(reportDate));
-          setBanner(null);
-        } catch (err) {
-          setReport(null);
-          setBanner({ type: "err", text: err.message });
-        }
-      }
+  async function handleReport(event) {
+    event.preventDefault();
+    try {
+      setReport(await fetchDailyReport(reportDate));
+      setBanner(null);
+    } catch (err) {
+      setReport(null);
+      setBanner({ type: "err", text: err.message });
     }
   }
 
